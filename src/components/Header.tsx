@@ -121,7 +121,7 @@ export function Header({ path }: Props) {
           <div className="flex items-center gap-2">
             <a
               href="/contato"
-              className="group hidden items-center gap-2.5 rounded-full bg-blue px-6 py-3 text-[0.95rem] font-semibold text-white transition-colors hover:bg-blue-dark sm:inline-flex"
+              className="group hidden items-center gap-2.5 rounded-full bg-blue px-6 py-1.5 text-[0.95rem] font-semibold text-white transition-colors hover:bg-blue-dark sm:inline-flex"
             >
               Fale conosco
               <ArrowRight size={18} className="transition-transform group-hover:translate-x-0.5" aria-hidden />
@@ -164,7 +164,7 @@ export function Header({ path }: Props) {
             width={400}
             height={312}
             loading="lazy"
-            className="pointer-events-none absolute -right-24 bottom-24 w-[26rem] max-w-none opacity-[0.09] select-none"
+            className="pointer-events-none absolute -right-24 bottom-24 aspect-[400/312] w-[26rem] max-w-none opacity-[0.09] select-none"
           />
 
           <div className="relative flex h-[4.5rem] items-center justify-between border-b border-white/15 px-5">
@@ -217,7 +217,7 @@ export function Header({ path }: Props) {
             <a
               href="/contato"
               onClick={() => setOpen(false)}
-              className="flex w-full items-center justify-between rounded-full bg-blue px-6 py-4 text-base font-semibold text-white"
+              className="flex w-full items-center justify-between rounded-full bg-blue px-6 py-3 text-base font-semibold text-white"
             >
               Fale conosco
               <ArrowRight size={20} aria-hidden />
@@ -226,7 +226,7 @@ export function Header({ path }: Props) {
               href={whatsappLink('Olá! Vim pelo site da Alfabyte e gostaria de mais informações.')}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex w-full items-center justify-between rounded-full border border-white/25 px-6 py-4 text-base font-medium text-white"
+              className="flex w-full items-center justify-between rounded-full border border-white/25 px-6 py-3 text-base font-medium text-white"
             >
               Chamar no WhatsApp
               <WhatsAppIcon size={20} />

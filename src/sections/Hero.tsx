@@ -57,7 +57,7 @@ export function Hero() {
           <div className="mt-9 flex flex-col gap-3 sm:flex-row">
             <a
               href="#contato"
-              className="group inline-flex items-center justify-between gap-6 rounded-full bg-blue px-7 py-4 text-base font-semibold text-white transition-colors hover:bg-blue-dark sm:justify-center"
+              className="group inline-flex items-center justify-between gap-6 rounded-full bg-blue px-7 py-3 text-base font-semibold text-white transition-colors hover:bg-blue-dark sm:justify-center"
             >
               Solicitar orçamento
               <ArrowRight size={20} className="transition-transform group-hover:translate-x-1" aria-hidden />
@@ -66,7 +66,7 @@ export function Hero() {
               href={whatsappLink('Olá! Vim pelo site da Alfabyte e gostaria de um atendimento.')}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-between gap-6 rounded-full border border-line-strong px-7 py-4 text-base font-semibold text-white transition-colors hover:border-white sm:justify-center"
+              className="inline-flex items-center justify-between gap-6 rounded-full border border-line-strong px-7 py-3 text-base font-semibold text-white transition-colors hover:border-white sm:justify-center"
             >
               Chamar no WhatsApp
               <WhatsAppIcon size={20} />
