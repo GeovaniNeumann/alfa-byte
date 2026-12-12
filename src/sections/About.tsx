@@ -62,8 +62,7 @@ export function About() {
               height={312}
               loading="lazy"
               decoding="async"
-              style={{ aspectRatio: '400 / 312' }}
-              className="w-full max-w-xs"
+              className="w-full max-w-xs aspect-[400/312]"
             />
           </div>
           
