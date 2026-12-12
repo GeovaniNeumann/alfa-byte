@@ -1,4 +1,4 @@
-import { Eye, Target, ShieldCheck, Handshake, Wrench, MessagesSquare } from 'lucide-react'
+import { ShieldCheck, Handshake, Wrench, MessagesSquare } from 'lucide-react'
 import { SectionHeading } from '../components/SectionHeading'
 import { steps } from '../data/content'
 import markUrl from '../assets/logo-mark.webp'
