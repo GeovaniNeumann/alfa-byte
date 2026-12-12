@@ -1,0 +1,74 @@
+import { ArrowRight } from 'lucide-react'
+import { WhatsAppIcon } from '../components/icons'
+import { whatsappLink, site } from '../config/site'
+
+const specs = [
+  { k: 'Atendimento', v: 'Remoto e presencial' },
+  { k: 'Contratos', v: 'Mensal ou avulso' },
+  { k: 'Horário', v: site.hours.label },
+]
+
+export function Hero() {
+  return (
+    <section id="inicio" className="relative isolate overflow-hidden border-b border-line bg-night pt-[4.5rem]">
+      {/* Imagem: public/hero.webp. No celular vira um banner no topo; no desktop ocupa o lado direito. */}
+      <div className="relative lg:absolute lg:inset-y-0 lg:right-0 lg:-z-10 lg:flex lg:w-[64%] lg:items-center">
+        <img
+          src="/hero.webp"
+          alt="Alfabyte Manutenção & Sistemas: notebook, mouse e circuitos digitais em ambiente de tecnologia"
+          width={1366}
+          height={768}
+          fetchPriority="high"
+          decoding="async"
+          className="mask-fade-b lg:mask-fade-r block aspect-[16/9] h-auto w-full object-cover sm:aspect-[2/1] lg:aspect-auto"
+        />
+      </div>
+
+      <div className="container-site relative pb-10 lg:flex lg:min-h-[38rem] lg:flex-col lg:justify-center lg:pt-10 lg:pb-12">
+        <div className="max-w-xl pt-2 lg:max-w-[34rem]">
+          <p className="label-mono text-teal">Suporte · Redes · Sistemas · Sites</p>
+
+          <h1 className="mt-5 text-[clamp(2.1rem,4.6vw,3.6rem)] font-extrabold">
+            Suporte de TI e sistemas para empresas que <span className="text-sky">não podem parar.</span>
+          </h1>
+
+          <p className="mt-6 max-w-lg text-[1.1rem] leading-relaxed md:text-[1.15rem]">
+            Cuidamos dos computadores, da rede, dos dados e dos sistemas da sua empresa. Você liga para um só lugar, e a
+            gente resolve.
+          </p>
+
+          <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+            <a
+              href="#contato"
+              className="group inline-flex items-center justify-between gap-6 rounded-full bg-blue px-7 py-4 text-base font-semibold text-white transition-colors hover:bg-blue-dark sm:justify-center"
+            >
+              Solicitar orçamento
+              <ArrowRight size={20} className="transition-transform group-hover:translate-x-1" aria-hidden />
+            </a>
+            <a
+              href={whatsappLink('Olá! Vim pelo site da Alfabyte e gostaria de um atendimento.')}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-between gap-6 rounded-full border border-line-strong px-7 py-4 text-base font-semibold text-white transition-colors hover:border-white sm:justify-center"
+            >
+              Chamar no WhatsApp
+              <WhatsAppIcon size={20} />
+            </a>
+          </div>
+        </div>
+
+        <dl className="mt-12 grid border-t border-line sm:grid-cols-3 lg:max-w-[40rem]">
+          {specs.map((s) => (
+            <div
+              key={s.k}
+              className="border-b border-line py-3.5 sm:border-b-0 sm:py-4 sm:pr-4 sm:[&+div]:border-l sm:[&+div]:pl-4"
+            >
+              <dt className="label-mono text-ink-3">{s.k}</dt>
+              <dd className="mt-1 text-[0.98rem] font-medium text-white">{s.v}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </section>
+  )
+}
