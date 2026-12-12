@@ -21,7 +21,7 @@ function businessSchema() {
     legalName: site.legalName,
     url: site.url,
     logo: `${site.url}/logo-alfabyte.webp`, // Alterado de .png para .webp
-    image: `${site.url}/og-image.webp`,      // Alterado de .jpg para .webp
+    image: `${site.url}/hero.webp`,     // Alterado de .jpg para .webp
     description:
       'Empresa de soluções de TI: suporte técnico, manutenção de computadores, redes, desenvolvimento de sistemas, criação de sites e segurança da informação para empresas.',
     email: site.email,
@@ -153,7 +153,7 @@ const safeJson = (o: object) =>
 
 export function renderHead(meta: PageMeta): string {
   const url = site.url + (meta.path === '/' ? '/' : meta.path)
-  const image = `${site.url}/og-image.webp` // Alterado de .jpg para .webp
+  const image = `${site.url}/hero.webp` // Alterado de .jpg para .webp
   const tags = [
     `<title>${esc(meta.title)}</title>`,
     `<meta name="description" content="${esc(meta.description)}" />`,
@@ -169,9 +169,8 @@ export function renderHead(meta: PageMeta): string {
     `<meta property="og:description" content="${esc(meta.description)}" />`,
     `<meta property="og:url" content="${url}" />`,
     `<meta property="og:image" content="${image}" />`,
-    `<meta property="og:image:width" content="1200" />`,
-    `<meta property="og:image:height" content="630" />`,
-    `<meta property="og:image:alt" content="Logo da Alfabyte Manutenção &amp; Sistemas" />`,
+    `<meta property="og:image:type" content="image/webp" />`,
+    `<meta property="og:image:alt" content="Alfabyte Manutenção &amp; Sistemas" />`,
     `<meta name="twitter:card" content="summary_large_image" />`,
     `<meta name="twitter:title" content="${esc(meta.title)}" />`,
     `<meta name="twitter:description" content="${esc(meta.description)}" />`,
