@@ -20,8 +20,8 @@ function businessSchema() {
     name: site.name,
     legalName: site.legalName,
     url: site.url,
-    logo: `${site.url}/logo-alfabyte.png`,
-    image: `${site.url}/og-image.jpg`,
+    logo: `${site.url}/logo-alfabyte.webp`, // Alterado de .png para .webp
+    image: `${site.url}/og-image.webp`,      // Alterado de .jpg para .webp
     description:
       'Empresa de soluções de TI: suporte técnico, manutenção de computadores, redes, desenvolvimento de sistemas, criação de sites e segurança da informação para empresas.',
     email: site.email,
@@ -153,7 +153,7 @@ const safeJson = (o: object) =>
 
 export function renderHead(meta: PageMeta): string {
   const url = site.url + (meta.path === '/' ? '/' : meta.path)
-  const image = `${site.url}/og-image.jpg`
+  const image = `${site.url}/og-image.webp` // Alterado de .jpg para .webp
   const tags = [
     `<title>${esc(meta.title)}</title>`,
     `<meta name="description" content="${esc(meta.description)}" />`,
