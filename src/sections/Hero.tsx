@@ -25,7 +25,7 @@ export function Hero() {
       </div>
 
       {/* Mobile: banner vertical no topo */}
-      <div className="relative lg:hidden">
+      <div className="relative -mt-12 lg:mt-0 lg:hidden">
         <img
           src="/hero-mobile.webp"
           alt="Alfabyte Manutenção & Sistemas: identidade visual com circuitos digitais, notebook e mouse"
@@ -33,12 +33,12 @@ export function Hero() {
           height={1920}
           fetchPriority="high"
           decoding="async"
-          // AQUI ESTÁ A MUDANÇA: object-top puxa a imagem para cima no recorte
-          className="mask-fade-b block aspect-[9/16] h-auto w-full object-cover object-top"
+          className="mask-fade-b block aspect-[9/16] h-auto w-full object-cover"
         />
       </div>
 
-      <div className="container-site relative -mt-64 pb-10 lg:mt-0 lg:flex lg:min-h-[38rem] lg:flex-col lg:justify-center lg:pt-10 lg:pb-12">
+      {/* Alterado de -mt-70 para -mt-[17.5rem], que é o valor exato do Tailwind */}
+      <div className="container-site relative -mt-[17.5rem] pb-10 lg:mt-0 lg:flex lg:min-h-[38rem] lg:flex-col lg:justify-center lg:pt-10 lg:pb-12">
         <div className="max-w-xl pt-2 lg:max-w-[34rem]">
           <p className="label-mono text-teal">Suporte · Redes · Sistemas · Sites</p>
 
