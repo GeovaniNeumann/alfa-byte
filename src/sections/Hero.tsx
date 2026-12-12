@@ -33,7 +33,8 @@ export function Hero() {
           height={1920}
           fetchPriority="high"
           decoding="async"
-          className="mask-fade-b block aspect-[9/16] h-auto w-full object-cover"
+          // AQUI ESTÁ A MUDANÇA: object-top puxa a imagem para cima no recorte
+          className="mask-fade-b block aspect-[9/16] h-auto w-full object-cover object-top"
         />
       </div>
 
