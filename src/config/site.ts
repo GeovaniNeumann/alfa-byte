@@ -7,7 +7,9 @@ export const site = {
   name: 'Alfabyte',
   legalName: 'Alfabyte Manutenção & Sistemas',
   tagline: 'Manutenção & Sistemas',
-  url: 'https://alfabyte.com.br',
+  // TESTE: domínio temporário do Vercel, para a prévia do WhatsApp achar a imagem.
+  // Quando alfabyte.com.br apontar para este projeto, volte para 'https://alfabyte.com.br'.
+  url: 'https://newalfabyte.vercel.app',
   locale: 'pt_BR',
 
   email: 'contato@alfabyte.com.br',
