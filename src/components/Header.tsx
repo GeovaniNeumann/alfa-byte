@@ -1,15 +1,13 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from 'react'
 import { Menu, X, ArrowRight, Mail } from 'lucide-react'
-import { Logo, Byte } from './Logo'
+import { Logo } from './Logo'
 import { InstagramIcon, FacebookIcon, WhatsAppIcon } from './icons'
 import { navLinks, site, whatsappLink } from '../config/site'
 import markUrl from '../assets/logo-mark.webp'
 
-// Classes estáticas (sem style inline, compatível com a CSP)
 const itemDelays = ['delay-[60ms]', 'delay-[100ms]', 'delay-[140ms]', 'delay-[180ms]', 'delay-[220ms]']
 
 type Props = {
-  /** Caminho atual (já normalizado), usado para destacar o item do menu */
   path: string
 }
 
@@ -19,6 +17,7 @@ export function Header({ path }: Props) {
   const closeBtn = useRef<HTMLButtonElement>(null)
   const openBtn = useRef<HTMLButtonElement>(null)
   const drawer = useRef<HTMLDivElement>(null)
+  const pendingScroll = useRef<string | null>(null)
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8)
@@ -27,7 +26,6 @@ export function Header({ path }: Props) {
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
-  // Menu mobile: trava o scroll, fecha no Esc e mantém o foco dentro do painel
   useEffect(() => {
     if (!open) return
     const prevOverflow = document.body.style.overflow
@@ -61,7 +59,27 @@ export function Header({ path }: Props) {
     }
   }, [open])
 
+  useEffect(() => {
+    if (open || !pendingScroll.current) return
+    const href = pendingScroll.current
+    pendingScroll.current = null
+    requestAnimationFrame(() => {
+      const target = document.querySelector(href)
+      target?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    })
+  }, [open])
+
   const isActive = (href: string) => path === href
+
+  const handleMobileNavClick = (e: MouseEvent<HTMLAnchorElement>, href: string) => {
+    if (!href.startsWith('#')) {
+      setOpen(false)
+      return
+    }
+    e.preventDefault()
+    pendingScroll.current = href
+    setOpen(false)
+  }
 
   return (
     <>
@@ -75,20 +93,28 @@ export function Header({ path }: Props) {
 
           <nav aria-label="Menu principal" className="hidden lg:block">
             <ul className="flex items-center gap-8">
-              {navLinks.map((l) => (
-                <li key={l.href}>
-                  <a
-                    href={l.href}
-                    aria-current={isActive(l.href) ? 'location' : undefined}
-                    className={`flex items-center gap-2 text-[0.95rem] font-medium transition-colors ${
-                      isActive(l.href) ? 'text-ink' : 'text-ink-3 hover:text-ink'
-                    }`}
-                  >
-                    <Byte className={`transition-opacity ${isActive(l.href) ? 'opacity-100' : 'opacity-0'}`} />
-                    {l.label}
-                  </a>
-                </li>
-              ))}
+              {navLinks.map((l) => {
+                const active = isActive(l.href)
+                return (
+                  <li key={l.href}>
+                    <a
+                      href={l.href}
+                      aria-current={active ? 'location' : undefined}
+                      className={`group relative flex items-center pb-1 text-[0.95rem] font-medium transition-colors ${
+                        active ? 'text-ink' : 'text-ink-3 hover:text-ink'
+                      }`}
+                    >
+                      {l.label}
+                      <span
+                        aria-hidden
+                        className={`pointer-events-none absolute inset-x-0 -bottom-0.5 h-0.5 origin-left rounded-full bg-teal transition-transform duration-300 ease-out ${
+                          active ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'
+                        }`}
+                      />
+                    </a>
+                  </li>
+                )
+              })}
             </ul>
           </nav>
 
@@ -115,7 +141,6 @@ export function Header({ path }: Props) {
         </div>
       </header>
 
-      {/* Menu mobile lateral */}
       <div className={`fixed inset-0 z-50 lg:hidden ${open ? '' : 'pointer-events-none'}`} aria-hidden={!open}>
         <div
           onClick={() => setOpen(false)}
@@ -132,7 +157,6 @@ export function Header({ path }: Props) {
             open ? 'translate-x-0' : 'translate-x-full'
           }`}
         >
-          {/* Logo de fundo */}
           <img
             src={markUrl}
             alt=""
@@ -159,23 +183,33 @@ export function Header({ path }: Props) {
           <nav aria-label="Menu mobile" className="relative flex-1 overflow-y-auto px-5 pt-6">
             <p className="label-mono text-white/50">Navegação</p>
             <ul className="mt-3 border-t border-white/15">
-              {navLinks.map((l, i) => (
-                <li
-                  key={l.href}
-                  className={`border-b border-white/15 transition-all duration-300 ${
-                    open ? `translate-x-0 opacity-100 ${itemDelays[i] ?? ''}` : 'translate-x-4 opacity-0 delay-0'
-                  }`}
-                >
-                  <a
-                    href={l.href}
-                    onClick={() => setOpen(false)}
-                    className="font-wide flex items-center justify-between py-4 text-[1.35rem] font-bold text-white"
+              {navLinks.map((l, i) => {
+                const active = isActive(l.href)
+                return (
+                  <li
+                    key={l.href}
+                    className={`border-b border-white/15 transition-all duration-300 ${
+                      open ? `translate-x-0 opacity-100 ${itemDelays[i] ?? ''}` : 'translate-x-4 opacity-0 delay-0'
+                    }`}
                   >
-                    {l.label}
-                    {isActive(l.href) ? <Byte className="bg-teal" /> : <ArrowRight size={18} className="text-white/40" aria-hidden />}
-                  </a>
-                </li>
-              ))}
+                    <a
+                      href={l.href}
+                      onClick={(e) => handleMobileNavClick(e, l.href)}
+                      aria-current={active ? 'location' : undefined}
+                      className="group relative flex items-center justify-between py-4 pl-4 text-[1.35rem] font-bold text-white"
+                    >
+                      <span
+                        aria-hidden
+                        className={`pointer-events-none absolute inset-y-2 left-0 w-[3px] origin-top rounded-full bg-teal transition-transform duration-300 ease-out ${
+                          active ? 'scale-y-100' : 'scale-y-0'
+                        }`}
+                      />
+                      {l.label}
+                      <ArrowRight size={18} className="text-white/40" aria-hidden />
+                    </a>
+                  </li>
+                )
+              })}
             </ul>
           </nav>
 
@@ -197,21 +231,16 @@ export function Header({ path }: Props) {
               Chamar no WhatsApp
               <WhatsAppIcon size={20} />
             </a>
-            <div className="flex items-center justify-between gap-3 pt-3">
-              <a href={`mailto:${site.email}`} className="truncate font-mono text-sm text-white/70 hover:text-white">
-                {site.email}
-              </a>
-              <div className="flex gap-2">
-                <DrawerSocial href={site.social.instagram} label="Instagram da Alfabyte">
-                  <InstagramIcon size={18} />
-                </DrawerSocial>
-                <DrawerSocial href={site.social.facebook} label="Facebook da Alfabyte">
-                  <FacebookIcon size={18} />
-                </DrawerSocial>
-                <DrawerSocial href={`mailto:${site.email}`} label={`Enviar e-mail para ${site.email}`} external={false}>
-                  <Mail size={18} aria-hidden />
-                </DrawerSocial>
-              </div>
+            <div className="flex justify-end gap-2 pt-3">
+              <DrawerSocial href={site.social.instagram} label="Instagram da Alfabyte">
+                <InstagramIcon size={18} />
+              </DrawerSocial>
+              <DrawerSocial href={site.social.facebook} label="Facebook da Alfabyte">
+                <FacebookIcon size={18} />
+              </DrawerSocial>
+              <DrawerSocial href={`mailto:${site.email}`} label={`Enviar e-mail para ${site.email}`} external={false}>
+                <Mail size={18} aria-hidden />
+              </DrawerSocial>
             </div>
           </div>
         </div>

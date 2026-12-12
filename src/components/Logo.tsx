@@ -1,7 +1,6 @@
 import markUrl from '../assets/logo-mark-sm.webp'
 
 type Props = {
-  /** "light" = texto claro (fundos escuros); "dark" = texto escuro (fundos claros) */
   tone?: 'light' | 'dark'
   href?: string
   className?: string
@@ -24,7 +23,6 @@ export function Logo({ tone = 'dark', href = '/', className = '' }: Props) {
   )
 }
 
-/** Quadradinho "byte" da logo, usado como marcador */
 export function Byte({ className = '' }: { className?: string }) {
   return <span aria-hidden className={`inline-block size-2 shrink-0 bg-blue ${className}`} />
 }

@@ -11,8 +11,8 @@ const specs = [
 export function Hero() {
   return (
     <section id="inicio" className="relative isolate overflow-hidden border-b border-line bg-night pt-[4.5rem]">
-      {/* Imagem: public/hero.webp. No celular vira um banner no topo; no desktop ocupa o lado direito. */}
-      <div className="relative lg:absolute lg:inset-y-0 lg:right-0 lg:-z-10 lg:flex lg:w-[64%] lg:items-center">
+      {/* Desktop: imagem horizontal à direita (MANTIDO) */}
+      <div className="hidden lg:absolute lg:inset-y-0 lg:right-0 lg:-z-10 lg:flex lg:w-[64%] lg:items-center">
         <img
           src="/hero.webp"
           alt="Alfabyte Manutenção & Sistemas: notebook, mouse e circuitos digitais em ambiente de tecnologia"
@@ -20,11 +20,24 @@ export function Hero() {
           height={768}
           fetchPriority="high"
           decoding="async"
-          className="mask-fade-b lg:mask-fade-r block aspect-[16/9] h-auto w-full object-cover sm:aspect-[2/1] lg:aspect-auto"
+          className="lg:mask-fade-r block h-auto w-full object-cover lg:aspect-auto"
         />
       </div>
 
-      <div className="container-site relative pb-10 lg:flex lg:min-h-[38rem] lg:flex-col lg:justify-center lg:pt-10 lg:pb-12">
+      {/* Mobile: banner vertical no topo */}
+      <div className="relative lg:hidden">
+        <img
+          src="/hero-mobile.webp"
+          alt="Alfabyte Manutenção & Sistemas: identidade visual com circuitos digitais, notebook e mouse"
+          width={1080}
+          height={1920}
+          fetchPriority="high"
+          decoding="async"
+          className="mask-fade-b block aspect-[9/16] h-auto w-full object-cover"
+        />
+      </div>
+
+      <div className="container-site relative -mt-64 pb-10 lg:mt-0 lg:flex lg:min-h-[38rem] lg:flex-col lg:justify-center lg:pt-10 lg:pb-12">
         <div className="max-w-xl pt-2 lg:max-w-[34rem]">
           <p className="label-mono text-teal">Suporte · Redes · Sistemas · Sites</p>
 
