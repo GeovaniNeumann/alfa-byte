@@ -37,8 +37,11 @@ export function Hero() {
         />
       </div>
 
-      {/* Alterado de -mt-70 para -mt-[17.5rem], que é o valor exato do Tailwind */}
-      <div className="container-site relative -mt-[17.5rem] pb-10 lg:mt-0 lg:flex lg:min-h-[38rem] lg:flex-col lg:justify-center lg:pt-10 lg:pb-12">
+      {/* 
+        ALTERAÇÃO AQUI: 
+        Mudamos de -mt-[19rem] para -mt-[18rem] para descer um pouco o texto.
+      */}
+      <div className="container-site relative -mt-[18rem] pb-10 lg:mt-0 lg:flex lg:min-h-[38rem] lg:flex-col lg:justify-center lg:pt-10 lg:pb-12">
         <div className="max-w-xl pt-2 lg:max-w-[34rem]">
           <p className="label-mono text-teal">Suporte · Redes · Sistemas · Sites</p>
 
