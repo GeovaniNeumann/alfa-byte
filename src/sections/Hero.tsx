@@ -20,12 +20,17 @@ export function Hero() {
           height={768}
           fetchPriority="high"
           decoding="async"
-          className="lg:mask-fade-r block h-auto w-full object-cover brightness-[1.08] contrast-[1.02] lg:aspect-auto"
+          className="lg:mask-fade-r block h-auto w-full object-cover lg:aspect-auto"
         />
-        {/* Gradiente escuro extra sobre a imagem (desktop) */}
+        {/* Gradiente leve: escurece só a borda esquerda da imagem (junto ao texto) */}
         <div
           aria-hidden
           className="pointer-events-none absolute inset-0 bg-gradient-to-r from-night/70 via-night/10 to-transparent"
+        />
+        {/* Leve escurecimento no topo e na base para fundir com as bordas */}
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-night/40 via-transparent to-night/20"
         />
       </div>
 
@@ -38,20 +43,28 @@ export function Hero() {
           height={1920}
           fetchPriority="high"
           decoding="async"
-          className="mask-fade-b block aspect-[9/16] h-auto w-full object-cover brightness-[1.08] contrast-[1.02]"
+          className="mask-fade-b block aspect-[9/16] h-auto w-full object-cover"
+        />
+        {/* Escurecimento leve na imagem inteira */}
+        <div aria-hidden className="pointer-events-none absolute inset-0 bg-night/12" />
+        {/* Degradê: logo preservada, escurece só da metade para baixo */}
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-transparent from-40% via-night/45 via-70% to-night"
         />
       </div>
 
       {/* Conteúdo */}
       <div className="container-site relative -mt-[18rem] pb-10 lg:mt-0 lg:flex lg:min-h-[38rem] lg:flex-col lg:justify-center lg:pt-10 lg:pb-12">
-        {/* Gradiente atrás do texto para reforçar contraste */}
+        {/* Faixa escura atrás do texto (mobile) */}
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-x-0 -top-24 bottom-0 -z-10 bg-gradient-to-b from-transparent via-night/55 to-night lg:hidden"
+          className="pointer-events-none absolute inset-x-0 -top-20 bottom-0 -z-10 bg-gradient-to-b from-transparent via-night/70 to-night lg:hidden"
         />
+        {/* Faixa escura atrás do texto (desktop): só cobre a área do texto */}
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-y-0 left-0 -z-10 hidden w-[75%] bg-gradient-to-r from-night/85 via-night/30 to-transparent lg:block"
+          className="pointer-events-none absolute inset-y-0 left-0 -z-10 hidden w-[50%] bg-gradient-to-r from-night/80 via-night/40 to-transparent lg:block"
         />
 
         <div className="max-w-xl pt-2 lg:max-w-[34rem]">

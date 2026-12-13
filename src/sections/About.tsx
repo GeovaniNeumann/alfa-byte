@@ -12,7 +12,7 @@ const values = [
 
 export function About() {
   return (
-    <section id="sobre" className="border-b border-line py-20 lg:py-24">
+    <section id="sobre" className="py-20 lg:py-24">
       <div className="container-site grid gap-12 lg:grid-cols-[1fr_0.8fr] lg:gap-20">
         <div>
           <SectionHeading id="sobre-titulo" label="Quem somos" title={<>Um só parceiro para toda a TI.</>} />
@@ -29,13 +29,18 @@ export function About() {
               informação.
             </p>
           </div>
-          
+
           <div className="mt-10">
             <p className="label-mono text-sky">Nossos valores</p>
             <ul className="mt-4 grid gap-4 sm:grid-cols-2">
               {values.map((v) => (
-                <li key={v.title} className="flex items-start gap-3">
-                  <v.icon size={20} className="mt-0.5 shrink-0 text-teal" aria-hidden />
+                <li
+                  key={v.title}
+                  className="flex items-start gap-3 rounded-2xl border border-line bg-paper p-4"
+                >
+                  <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-xl bg-paper-2">
+                    <v.icon size={20} className="text-teal" aria-hidden />
+                  </span>
                   <div>
                     <h3 className="text-[1rem] font-bold text-ink">{v.title}</h3>
                     <p className="mt-1 text-[0.9rem] leading-relaxed text-ink-2">{v.text}</p>
@@ -54,7 +59,7 @@ export function About() {
         </div>
 
         <div className="flex flex-col gap-6">
-          <div className="flex items-center justify-center border border-line bg-paper-2 bg-blueprint p-10">
+          <div className="flex items-center justify-center rounded-3xl border border-line bg-paper-2 bg-blueprint p-10">
             <img
               src={markUrl}
               alt="Símbolo da Alfabyte"
@@ -65,8 +70,8 @@ export function About() {
               className="w-full max-w-xs aspect-[400/312]"
             />
           </div>
-          
-          <div className="border border-line bg-card p-6">
+
+          <div className="rounded-3xl border border-line bg-card p-6">
             <h3 className="text-lg font-bold text-ink">Como trabalhamos</h3>
             <ol className="mt-4 space-y-4">
               {steps.map((s, i) => (

@@ -4,8 +4,14 @@ import { SectionHeading } from '../components/SectionHeading'
 
 export function Services() {
   return (
-    <section id="servicos" aria-labelledby="servicos-titulo" className="border-b border-line bg-paper-2 py-20 lg:py-28">
-      <div className="container-site">
+    <section id="servicos" aria-labelledby="servicos-titulo" className="relative border-b border-line bg-paper-2 py-20 lg:py-28">
+      {/* Transição suave vinda da seção anterior */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-paper to-transparent lg:h-40"
+      />
+
+      <div className="container-site relative">
         <SectionHeading
           id="servicos-titulo"
           label="Serviços"
