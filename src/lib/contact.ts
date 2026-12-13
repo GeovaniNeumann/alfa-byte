@@ -1,6 +1,10 @@
 import { z } from 'zod'
 import { services } from '../data/content'
 
+// O Zod 4 tenta compilar schemas com new Function(), o que a CSP (script-src 'self') bloqueia
+// e gera erro no console. No modo jitless a validação é idêntica, só sem esse atalho.
+z.config({ jitless: true })
+
 export const serviceOptions = [...services.map((s) => s.title), 'Outro / ainda não sei'] as const
 export const priorityOptions = ['Normal', 'Urgente'] as const
 
