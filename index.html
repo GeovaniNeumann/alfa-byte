@@ -9,6 +9,29 @@
     <link rel="icon" type="image/png" href="/favicon-48.png" sizes="48x48" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
+
+    <!-- Preload do hero mobile (só baixa em telas menores que 1024px) -->
+    <link
+      rel="preload"
+      as="image"
+      type="image/webp"
+      href="/hero-mobile-720.webp"
+      imagesrcset="/hero-mobile-540.webp 540w, /hero-mobile-720.webp 720w"
+      imagesizes="100vw"
+      media="(max-width: 1023px)"
+      fetchpriority="high"
+    />
+
+    <!-- Preload do hero desktop (só baixa em telas a partir de 1024px) -->
+    <link
+      rel="preload"
+      as="image"
+      type="image/webp"
+      href="/hero.webp"
+      media="(min-width: 1024px)"
+      fetchpriority="high"
+    />
+
     <!--app-head-->
   </head>
   <body>

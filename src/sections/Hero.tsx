@@ -37,10 +37,12 @@ export function Hero() {
       {/* Mobile: banner vertical no topo */}
       <div className="relative -mt-12 lg:mt-0 lg:hidden">
         <img
-          src="/hero-mobile.webp"
+          src="/hero-mobile-720.webp"
+          srcSet="/hero-mobile-540.webp 540w, /hero-mobile-720.webp 720w"
+          sizes="100vw"
           alt="Alfabyte Manutenção & Sistemas: identidade visual com circuitos digitais, notebook e mouse"
-          width={1080}
-          height={1920}
+          width={720}
+          height={1280}
           fetchPriority="high"
           decoding="async"
           className="mask-fade-b block aspect-[9/16] h-auto w-full object-cover"
