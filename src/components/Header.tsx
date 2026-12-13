@@ -13,11 +13,11 @@ type Props = {
 
 export function Header({ path }: Props) {
   const [scrolled, setScrolled] = useState(false)
-  const [progress, setProgress] = useState(0)
   const [open, setOpen] = useState(false)
   const closeBtn = useRef<HTMLButtonElement>(null)
   const openBtn = useRef<HTMLButtonElement>(null)
   const drawer = useRef<HTMLDivElement>(null)
+  const progressBar = useRef<HTMLDivElement>(null)
   const pendingScroll = useRef<string | null>(null)
 
   useEffect(() => {
@@ -26,8 +26,10 @@ export function Header({ path }: Props) {
       raf = 0
       const y = window.scrollY
       const max = document.documentElement.scrollHeight - window.innerHeight
+      const p = max > 0 ? Math.min(1, Math.max(0, y / max)) : 0
       setScrolled(y > 8)
-      setProgress(max > 0 ? Math.min(1, Math.max(0, y / max)) : 0)
+      // Via CSSOM (JS): não é bloqueado pela CSP style-src 'self', ao contrário do atributo style inline
+      if (progressBar.current) progressBar.current.style.transform = `scaleX(${p})`
     }
     const onScroll = () => {
       if (!raf) raf = requestAnimationFrame(update)
@@ -182,7 +184,7 @@ export function Header({ path }: Props) {
           </div>
         </div>
 
-        {/* Barra de progresso de leitura */}
+        {/* Barra de progresso de leitura (largura animada via ref, sem style inline) */}
         <div
           aria-hidden
           className={`absolute inset-x-0 bottom-0 h-[2px] transition-opacity duration-300 ${
@@ -190,8 +192,8 @@ export function Header({ path }: Props) {
           }`}
         >
           <div
-            className="h-full origin-left bg-gradient-to-r from-blue via-sky to-teal"
-            style={{ transform: `scaleX(${progress})` }}
+            ref={progressBar}
+            className="h-full origin-left scale-x-0 bg-gradient-to-r from-blue via-sky to-teal"
           />
         </div>
       </header>
@@ -264,9 +266,7 @@ export function Header({ path }: Props) {
                           : 'border-white/10 bg-white/[0.03] hover:border-white/25 hover:bg-white/[0.06]'
                       }`}
                     >
-                      <span
-                        className={`font-mono text-xs font-bold ${active ? 'text-teal' : 'text-white/35'}`}
-                      >
+                      <span className={`font-mono text-xs font-bold ${active ? 'text-teal' : 'text-white/35'}`}>
                         0{i + 1}
                       </span>
                       <span className="flex-1 text-[1.2rem] font-bold text-white">{l.label}</span>
