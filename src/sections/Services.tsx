@@ -13,10 +13,15 @@ export function Services() {
           subtitle="Seis frentes de trabalho, um único atendimento."
         />
 
-        <ul className="mt-12 grid border-t border-l border-line sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {services.map((s) => (
-            <li key={s.title} className="group flex flex-col border-r border-b border-line bg-paper p-7 transition-colors hover:bg-card sm:p-8">
-              <s.icon size={32} strokeWidth={1.4} className="text-sky" aria-hidden />
+            <li
+              key={s.title}
+              className="group flex flex-col rounded-3xl border border-line bg-paper p-7 transition-colors hover:bg-card sm:p-8"
+            >
+              <span className="inline-flex size-14 items-center justify-center rounded-2xl border border-line bg-paper-2">
+                <s.icon size={30} strokeWidth={1.4} className="text-sky" aria-hidden />
+              </span>
               <h3 className="mt-6 text-[1.25rem] font-bold">{s.title}</h3>
               <p className="mt-3 text-[1rem] leading-relaxed">{s.description}</p>
               <ul className="mt-5 space-y-2 border-t border-line pt-5">

@@ -39,7 +39,7 @@ export function AboutPage() {
               </p>
             </div>
           </div>
-          <div className="flex items-center justify-center border border-line bg-paper-2 bg-blueprint p-10">
+          <div className="flex items-center justify-center rounded-3xl border border-line bg-paper-2 bg-blueprint p-10">
             <img src={markUrl} alt="Símbolo da Alfabyte" width={400} height={312} loading="lazy" decoding="async" className="w-full max-w-xs" />
           </div>
         </div>
@@ -47,16 +47,20 @@ export function AboutPage() {
 
       <section aria-label="Missão e visão" className="border-b border-line bg-paper-2 py-16 lg:py-20">
         <div className="container-site grid gap-6 md:grid-cols-2">
-          <div className="border border-line bg-paper p-7 sm:p-9">
-            <Target size={30} strokeWidth={1.5} className="text-sky" aria-hidden />
+          <div className="rounded-3xl border border-line bg-paper p-7 sm:p-9">
+            <span className="inline-flex size-14 items-center justify-center rounded-2xl border border-line bg-paper-2">
+              <Target size={28} strokeWidth={1.5} className="text-sky" aria-hidden />
+            </span>
             <h2 className="mt-5 text-2xl font-extrabold">Missão</h2>
             <p className="mt-3 leading-relaxed">
               Simplificar a tecnologia para que empresas de qualquer porte trabalhem com segurança, sem interrupções e com
               custo previsível.
             </p>
           </div>
-          <div className="border border-line bg-paper p-7 sm:p-9">
-            <Eye size={30} strokeWidth={1.5} className="text-sky" aria-hidden />
+          <div className="rounded-3xl border border-line bg-paper p-7 sm:p-9">
+            <span className="inline-flex size-14 items-center justify-center rounded-2xl border border-line bg-paper-2">
+              <Eye size={28} strokeWidth={1.5} className="text-sky" aria-hidden />
+            </span>
             <h2 className="mt-5 text-2xl font-extrabold">Visão</h2>
             <p className="mt-3 leading-relaxed">
               Ser o parceiro de TI em quem as empresas confiam para cuidar do presente da operação e construir as soluções
@@ -69,10 +73,12 @@ export function AboutPage() {
       <section aria-labelledby="valores" className="border-b border-line py-20 lg:py-24">
         <div className="container-site">
           <SectionHeading id="valores" label="Valores" title={<>O que guia o nosso trabalho.</>} />
-          <ul className="mt-12 grid border-t border-l border-line sm:grid-cols-2 lg:grid-cols-4">
+          <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {values.map((v) => (
-              <li key={v.title} className="border-r border-b border-line p-7">
-                <v.icon size={28} strokeWidth={1.5} className="text-sky" aria-hidden />
+              <li key={v.title} className="rounded-3xl border border-line bg-paper p-7">
+                <span className="inline-flex size-12 items-center justify-center rounded-2xl border border-line bg-paper-2">
+                  <v.icon size={26} strokeWidth={1.5} className="text-sky" aria-hidden />
+                </span>
                 <h3 className="mt-5 text-xl font-bold">{v.title}</h3>
                 <p className="mt-2 text-[0.98rem] leading-relaxed">{v.text}</p>
               </li>
@@ -86,12 +92,9 @@ export function AboutPage() {
           <h2 id="como-trabalhamos" className="text-2xl font-extrabold sm:text-3xl">
             Como trabalhamos
           </h2>
-          <ol className="mt-8 grid border-t border-line-strong sm:grid-cols-2 lg:grid-cols-4">
+          <ol className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {steps.map((s, i) => (
-              <li
-                key={s.title}
-                className="border-b border-line py-6 sm:pr-6 lg:border-b-0 lg:[&:not(:first-child)]:border-l lg:[&:not(:first-child)]:pl-6"
-              >
+              <li key={s.title} className="rounded-3xl border border-line bg-card p-6">
                 <span className="label-mono text-sky">Etapa {i + 1}</span>
                 <p className="mt-2 text-lg font-bold text-ink">{s.title}</p>
                 <p className="mt-2 text-[0.98rem] leading-relaxed">{s.text}</p>

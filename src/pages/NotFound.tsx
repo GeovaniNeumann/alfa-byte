@@ -9,7 +9,7 @@ export function NotFound() {
         <p className="mx-auto mt-3 max-w-md text-ink-2">A página que você procura não existe ou foi movida.</p>
         <a
           href="/"
-          className="mt-8 inline-flex items-center gap-2 bg-blue px-7 py-3.5 font-semibold text-white"
+          className="mt-8 inline-flex items-center gap-2 rounded-full bg-blue px-7 py-3 font-semibold text-white transition-colors hover:bg-blue-dark"
         >
           <ArrowLeft size={20} aria-hidden />
           Voltar para o início

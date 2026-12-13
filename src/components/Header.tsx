@@ -3,9 +3,6 @@ import { Menu, X, ArrowRight, Mail } from 'lucide-react'
 import { Logo } from './Logo'
 import { InstagramIcon, FacebookIcon, WhatsAppIcon } from './icons'
 import { navLinks, site, whatsappLink } from '../config/site'
-import markUrl from '../assets/logo-mark.webp'
-
-const itemDelays = ['delay-[60ms]', 'delay-[100ms]', 'delay-[140ms]', 'delay-[180ms]', 'delay-[220ms]']
 
 type Props = {
   path: string
@@ -133,9 +130,9 @@ export function Header({ path }: Props) {
               aria-label="Abrir menu"
               aria-expanded={open}
               aria-controls="menu-mobile"
-              className="inline-flex size-12 items-center justify-center rounded-full border border-line text-ink transition-colors hover:border-line-strong lg:hidden"
+              className="inline-flex size-11 items-center justify-center rounded-lg border border-line-strong/80 bg-card/40 text-ink transition-colors hover:border-sky hover:text-sky lg:hidden"
             >
-              <Menu size={24} aria-hidden />
+              <Menu size={22} aria-hidden />
             </button>
           </div>
         </div>
@@ -144,7 +141,7 @@ export function Header({ path }: Props) {
       <div className={`fixed inset-0 z-50 lg:hidden ${open ? '' : 'pointer-events-none'}`} aria-hidden={!open}>
         <div
           onClick={() => setOpen(false)}
-          className={`absolute inset-0 bg-black/60 transition-opacity duration-300 ${open ? 'opacity-100' : 'opacity-0'}`}
+          className={`absolute inset-0 bg-night/75 backdrop-blur-sm transition-opacity duration-300 ${open ? 'opacity-100' : 'opacity-0'}`}
         />
         <div
           ref={drawer}
@@ -153,59 +150,60 @@ export function Header({ path }: Props) {
           aria-modal="true"
           aria-label="Menu"
           inert={!open}
-          className={`absolute inset-y-0 right-0 flex w-[min(88vw,24rem)] flex-col overflow-hidden bg-night text-white transition-transform duration-300 ease-out ${
+          className={`absolute inset-y-0 right-0 flex w-[min(92vw,25rem)] flex-col overflow-hidden border-l border-line bg-night text-white shadow-2xl transition-transform duration-300 ease-out ${
             open ? 'translate-x-0' : 'translate-x-full'
           }`}
         >
-          <img
-            src={markUrl}
-            alt=""
-            aria-hidden
-            width={400}
-            height={312}
-            loading="lazy"
-            className="pointer-events-none absolute -right-24 bottom-24 aspect-[400/312] w-[26rem] max-w-none opacity-[0.09] select-none"
-          />
-
-          <div className="relative flex h-[4.5rem] items-center justify-between border-b border-white/15 px-5">
+          <div className="relative flex h-[4.5rem] shrink-0 items-center justify-between border-b border-line px-5">
             <Logo tone="light" />
             <button
               ref={closeBtn}
               type="button"
               onClick={() => setOpen(false)}
               aria-label="Fechar menu"
-              className="inline-flex size-12 items-center justify-center rounded-full border border-white/20 text-white transition-colors hover:border-white"
+              className="inline-flex size-11 items-center justify-center rounded-lg border border-line-strong text-ink-2 transition-colors hover:border-sky hover:text-sky"
             >
-              <X size={24} aria-hidden />
+              <X size={21} aria-hidden />
             </button>
           </div>
 
-          <nav aria-label="Menu mobile" className="relative flex-1 overflow-y-auto px-5 pt-6">
-            <p className="label-mono text-white/50">Navegação</p>
-            <ul className="mt-3 border-t border-white/15">
+          <nav aria-label="Menu mobile" className="relative flex-1 overflow-y-auto px-4 pt-5">
+            <p className="px-2 label-mono text-ink-3">Navegação</p>
+            <ul className="mt-3">
               {navLinks.map((l, i) => {
                 const active = isActive(l.href)
                 return (
                   <li
                     key={l.href}
-                    className={`border-b border-white/15 transition-all duration-300 ${
-                      open ? `translate-x-0 opacity-100 ${itemDelays[i] ?? ''}` : 'translate-x-4 opacity-0 delay-0'
+                    className={`border-t border-line/80 transition-all duration-300 last:border-b ${
+                      open ? 'translate-x-0 opacity-100' : 'translate-x-4 opacity-0'
                     }`}
+                    style={{ transitionDelay: open ? `${50 + i * 45}ms` : '0ms' }}
                   >
                     <a
                       href={l.href}
                       onClick={(e) => handleMobileNavClick(e, l.href)}
                       aria-current={active ? 'location' : undefined}
-                      className="group relative flex items-center justify-between py-4 pl-4 text-[1.35rem] font-bold text-white"
+                      className={`group flex min-h-16 items-center gap-4 rounded-md px-3 py-3 text-[1.1rem] font-bold transition-colors ${
+                        active ? 'bg-card text-white' : 'text-ink-2 hover:bg-card/70 hover:text-white'
+                      }`}
                     >
                       <span
                         aria-hidden
-                        className={`pointer-events-none absolute inset-y-2 left-0 w-[3px] origin-top rounded-full bg-teal transition-transform duration-300 ease-out ${
-                          active ? 'scale-y-100' : 'scale-y-0'
+                        className={`flex size-7 shrink-0 items-center justify-center rounded-md border text-[0.68rem] font-medium ${
+                          active ? 'border-teal/50 bg-teal/10 text-teal' : 'border-line-strong text-ink-3'
                         }`}
-                      />
+                      >
+                        {String(i + 1).padStart(2, '0')}
+                      </span>
                       {l.label}
-                      <ArrowRight size={18} className="text-white/40" aria-hidden />
+                      <ArrowRight
+                        size={18}
+                        className={`ml-auto transition-transform group-hover:translate-x-0.5 ${
+                          active ? 'text-teal' : 'text-ink-3'
+                        }`}
+                        aria-hidden
+                      />
                     </a>
                   </li>
                 )
@@ -213,34 +211,45 @@ export function Header({ path }: Props) {
             </ul>
           </nav>
 
-          <div className="relative space-y-3 p-5">
-            <a
-              href="/contato"
-              onClick={() => setOpen(false)}
-              className="flex w-full items-center justify-between rounded-full bg-blue px-6 py-3 text-base font-semibold text-white"
-            >
-              Fale conosco
-              <ArrowRight size={20} aria-hidden />
-            </a>
-            <a
-              href={whatsappLink('Olá! Vim pelo site da Alfabyte e gostaria de mais informações.')}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex w-full items-center justify-between rounded-full border border-white/25 px-6 py-3 text-base font-medium text-white"
-            >
-              Chamar no WhatsApp
-              <WhatsAppIcon size={20} />
-            </a>
-            <div className="flex justify-end gap-2 pt-3">
-              <DrawerSocial href={site.social.instagram} label="Instagram da Alfabyte">
-                <InstagramIcon size={18} />
-              </DrawerSocial>
-              <DrawerSocial href={site.social.facebook} label="Facebook da Alfabyte">
-                <FacebookIcon size={18} />
-              </DrawerSocial>
-              <DrawerSocial href={`mailto:${site.email}`} label={`Enviar e-mail para ${site.email}`} external={false}>
-                <Mail size={18} aria-hidden />
-              </DrawerSocial>
+          <div className="relative shrink-0 border-t border-line bg-night px-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-4">
+            <p className="mb-3 label-mono text-ink-3">Contato rápido</p>
+            <div className="space-y-2.5">
+              <a
+                href="/contato"
+                onClick={() => setOpen(false)}
+                className="flex min-h-12 w-full items-center justify-between rounded-lg bg-blue px-5 text-[0.95rem] font-semibold text-white transition-colors hover:bg-blue-dark"
+              >
+                Solicitar atendimento
+                <ArrowRight size={19} aria-hidden />
+              </a>
+              <a
+                href={whatsappLink('Olá! Vim pelo site da Alfabyte e gostaria de mais informações.')}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex min-h-12 w-full items-center justify-between rounded-lg border border-line-strong px-5 text-[0.95rem] font-medium text-white transition-colors hover:border-teal"
+              >
+                Chamar no WhatsApp
+                <WhatsAppIcon size={19} />
+              </a>
+            </div>
+            <div className="mt-4 flex items-center justify-between">
+              <a
+                href={`mailto:${site.email}`}
+                className="max-w-[13rem] truncate text-xs text-ink-3 transition-colors hover:text-white"
+              >
+                {site.email}
+              </a>
+              <div className="flex gap-2">
+                <DrawerSocial href={site.social.instagram} label="Instagram da Alfabyte">
+                  <InstagramIcon size={16} />
+                </DrawerSocial>
+                <DrawerSocial href={site.social.facebook} label="Facebook da Alfabyte">
+                  <FacebookIcon size={16} />
+                </DrawerSocial>
+                <DrawerSocial href={`mailto:${site.email}`} label={`Enviar e-mail para ${site.email}`} external={false}>
+                  <Mail size={16} aria-hidden />
+                </DrawerSocial>
+              </div>
             </div>
           </div>
         </div>
@@ -265,7 +274,7 @@ function DrawerSocial({
       href={href}
       aria-label={label}
       {...(external && { target: '_blank', rel: 'noopener noreferrer' })}
-      className="inline-flex size-11 items-center justify-center rounded-full border border-white/20 text-white/80 transition-colors hover:border-teal hover:text-teal"
+      className="inline-flex size-9 items-center justify-center rounded-md border border-line-strong text-ink-3 transition-colors hover:border-teal hover:text-teal"
     >
       {children}
     </a>

@@ -35,7 +35,9 @@ export function ServicesPage() {
             className="grid scroll-mt-32 gap-8 border-b border-line py-14 last:border-b-0 lg:grid-cols-[1fr_1fr] lg:gap-16 lg:py-20"
           >
             <div>
-              <s.icon size={36} strokeWidth={1.4} className="text-sky" aria-hidden />
+              <span className="inline-flex size-16 items-center justify-center rounded-2xl border border-line bg-paper-2">
+                <s.icon size={34} strokeWidth={1.4} className="text-sky" aria-hidden />
+              </span>
               <h2 className="mt-5 text-[clamp(1.6rem,3vw,2.2rem)] font-extrabold">{s.title}</h2>
               <p className="mt-4 max-w-xl text-[1.05rem] leading-relaxed">{s.long}</p>
               <p className="mt-5 max-w-xl border-l-2 border-sky pl-4 text-[0.98rem] leading-relaxed">
@@ -44,14 +46,14 @@ export function ServicesPage() {
               </p>
               <a
                 href="/contato"
-                className="group mt-7 inline-flex items-center gap-3 rounded-full bg-blue px-6 py-3.5 text-[0.98rem] font-semibold text-white transition-colors hover:bg-blue-dark"
+                className="group mt-7 inline-flex items-center gap-3 rounded-full bg-blue px-6 py-3 text-[0.98rem] font-semibold text-white transition-colors hover:bg-blue-dark"
               >
                 Solicitar orçamento
                 <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" aria-hidden />
               </a>
             </div>
 
-            <div className="border border-line bg-card p-6 sm:p-8">
+            <div className="rounded-3xl border border-line bg-card p-6 sm:p-8">
               <h3 className="label-mono text-sky">O que está incluído</h3>
               <ul className="mt-5 space-y-3.5">
                 {s.includes.map((it) => (

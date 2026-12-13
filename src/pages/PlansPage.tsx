@@ -19,7 +19,7 @@ export function PlansPage() {
             {plans.map((p) => (
               <li
                 key={p.name}
-                className={`relative flex flex-col border p-7 sm:p-9 ${
+                className={`relative flex flex-col rounded-3xl border p-7 sm:p-9 ${
                   p.highlight ? 'border-sky bg-card' : 'border-line bg-paper-2'
                 }`}
               >
@@ -44,7 +44,7 @@ export function PlansPage() {
 
                 <a
                   href="/contato"
-                  className={`group mt-auto inline-flex items-center justify-between gap-3 rounded-full px-6 py-3.5 text-[0.98rem] font-semibold transition-colors ${
+                  className={`group mt-auto inline-flex items-center justify-between gap-3 rounded-full px-6 py-3 text-[0.98rem] font-semibold transition-colors ${
                     p.highlight
                       ? 'bg-blue text-white hover:bg-blue-dark'
                       : 'border border-line-strong text-white hover:border-white'

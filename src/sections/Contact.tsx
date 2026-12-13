@@ -140,9 +140,9 @@ export function Contact({ standalone = false }: { standalone?: boolean }) {
         </div>
 
         {/* Formulário */}
-        <div className="bg-card p-6 text-ink-2 sm:p-9">
+        <div className="rounded-3xl bg-card p-6 text-ink-2 sm:p-9">
           {sent && (
-            <div role="status" className="mb-6 flex gap-3 border border-teal bg-teal/10 p-4 text-ink">
+            <div role="status" className="mb-6 flex gap-3 rounded-2xl border border-teal bg-teal/10 p-4 text-ink">
               <CircleCheck size={22} className="mt-0.5 shrink-0" aria-hidden />
               <p className="text-[0.98rem]">
                 <strong className="font-semibold">Tudo certo!</strong> Abrimos o WhatsApp com sua mensagem pronta. É só tocar em
@@ -253,14 +253,21 @@ export function Contact({ standalone = false }: { standalone?: boolean }) {
 
               <fieldset className="sm:col-span-2">
                 <legend className="mb-2 text-[0.95rem] font-semibold text-ink">Prioridade do atendimento</legend>
-                <div className="grid grid-cols-2 gap-3">
+                <div className="grid grid-cols-2 gap-2.5">
                   {priorityOptions.map((p, i) => (
                     <label
                       key={p}
-                      className="flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-line-strong bg-paper px-4 py-3 text-[0.98rem] font-medium text-ink transition has-[:checked]:border-blue has-[:checked]:bg-blue has-[:checked]:text-white has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-blue"
+                      className="flex cursor-pointer items-center justify-center gap-1 rounded-xl border border-line-strong bg-paper px-3 py-2 text-sm font-medium text-ink transition has-[:checked]:border-blue has-[:checked]:bg-blue has-[:checked]:text-white has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-blue"
                     >
                       <input type="radio" name="priority" value={p} defaultChecked={i === 0} className="sr-only" />
-                      {p === 'Urgente' ? 'Urgente (parou algo)' : 'Normal'}
+                      {p === 'Urgente' ? (
+                        <>
+                          Urgente
+                          <span className="hidden sm:inline"> (parou algo)</span>
+                        </>
+                      ) : (
+                        'Normal'
+                      )}
                     </label>
                   ))}
                 </div>
@@ -313,7 +320,7 @@ export function Contact({ standalone = false }: { standalone?: boolean }) {
             <button
               type="submit"
               disabled={busy}
-              className="mt-7 inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-blue px-7 py-4 text-[1.05rem] font-semibold text-white transition-colors hover:bg-blue-dark disabled:cursor-not-allowed disabled:opacity-60"
+              className="mt-7 inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-blue px-7 py-3 text-base font-semibold text-white transition-colors hover:bg-blue-dark disabled:cursor-not-allowed disabled:opacity-60"
             >
               <Send size={20} aria-hidden />
               {busy ? 'Mensagem enviada' : 'Enviar pelo WhatsApp'}
@@ -338,7 +345,7 @@ function aria(id: string, error?: string, extra?: string) {
 }
 
 function inputCls(error?: string) {
-  return `w-full border bg-paper px-4 py-3.5 text-base text-ink placeholder:text-ink-3 transition focus:outline-none focus:ring-2 ${
+  return `w-full rounded-xl border bg-paper px-4 py-3.5 text-base text-ink placeholder:text-ink-3 transition focus:outline-none focus:ring-2 ${
     error
       ? 'border-red-500 focus:ring-red-500/25'
       : 'border-line-strong focus:border-blue focus:ring-blue/25'
@@ -377,8 +384,8 @@ function Field({
 
 function InfoItem({ icon, label, children }: { icon: ReactNode; label: string; children: ReactNode }) {
   return (
-    <li className="flex items-center gap-4 border border-white/15 p-4">
-      <span className="inline-flex size-12 shrink-0 items-center justify-center bg-blue text-white">{icon}</span>
+    <li className="flex items-center gap-4 rounded-2xl border border-white/15 p-4">
+      <span className="inline-flex size-12 shrink-0 items-center justify-center rounded-xl bg-blue text-white">{icon}</span>
       <div className="min-w-0">
         <p className="label-mono !text-[0.7rem] text-white/50">{label}</p>
         <p className="font-medium text-white">{children}</p>

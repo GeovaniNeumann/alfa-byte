@@ -11,7 +11,7 @@ const specs = [
 export function Hero() {
   return (
     <section id="inicio" className="relative isolate overflow-hidden border-b border-line bg-night pt-[4.5rem]">
-      {/* Desktop: imagem horizontal à direita (MANTIDO) */}
+      {/* Desktop: imagem horizontal à direita */}
       <div className="hidden lg:absolute lg:inset-y-0 lg:right-0 lg:-z-10 lg:flex lg:w-[64%] lg:items-center">
         <img
           src="/hero.webp"
@@ -20,7 +20,12 @@ export function Hero() {
           height={768}
           fetchPriority="high"
           decoding="async"
-          className="lg:mask-fade-r block h-auto w-full object-cover lg:aspect-auto"
+          className="lg:mask-fade-r block h-auto w-full object-cover brightness-[1.08] contrast-[1.02] lg:aspect-auto"
+        />
+        {/* Gradiente escuro extra sobre a imagem (desktop) */}
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-night/70 via-night/10 to-transparent"
         />
       </div>
 
@@ -33,15 +38,22 @@ export function Hero() {
           height={1920}
           fetchPriority="high"
           decoding="async"
-          className="mask-fade-b block aspect-[9/16] h-auto w-full object-cover"
+          className="mask-fade-b block aspect-[9/16] h-auto w-full object-cover brightness-[1.08] contrast-[1.02]"
         />
       </div>
 
-      {/* 
-        ALTERAÇÃO AQUI: 
-        Mudamos de -mt-[19rem] para -mt-[18rem] para descer um pouco o texto.
-      */}
+      {/* Conteúdo */}
       <div className="container-site relative -mt-[18rem] pb-10 lg:mt-0 lg:flex lg:min-h-[38rem] lg:flex-col lg:justify-center lg:pt-10 lg:pb-12">
+        {/* Gradiente atrás do texto para reforçar contraste */}
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-x-0 -top-24 bottom-0 -z-10 bg-gradient-to-b from-transparent via-night/55 to-night lg:hidden"
+        />
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-y-0 left-0 -z-10 hidden w-[75%] bg-gradient-to-r from-night/85 via-night/30 to-transparent lg:block"
+        />
+
         <div className="max-w-xl pt-2 lg:max-w-[34rem]">
           <p className="label-mono text-teal">Suporte · Redes · Sistemas · Sites</p>
 
