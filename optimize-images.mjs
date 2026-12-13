@@ -2,17 +2,16 @@ import sharp from 'sharp'
 import { readFileSync } from 'node:fs'
 
 const jobs = [
-  // Hero mobile: duas larguras para srcset (arquivos novos)
-  { in: 'public/hero-mobile.webp', out: 'public/hero-mobile-720.webp', w: 720, q: 62 },
-  { in: 'public/hero-mobile.webp', out: 'public/hero-mobile-540.webp', w: 540, q: 62 },
+  // Hero desktop: versão menor para o srcset (hero.webp continua como a de 1366)
+  { in: 'public/hero.webp', out: 'public/hero-854.webp', w: 854, q: 68 },
 
-  // Logos: sobrescrevem o mesmo arquivo (imports continuam iguais)
-  { in: 'src/assets/logo-mark-sm.webp', out: 'src/assets/logo-mark-sm.webp', w: 144, q: 75 },
-  { in: 'src/assets/logo-mark.webp', out: 'src/assets/logo-mark.webp', w: 400, q: 70 },
+  // Logos: sobrescrevem o mesmo arquivo, então os imports não mudam
+  { in: 'src/assets/logo-mark-sm.webp', out: 'src/assets/logo-mark-sm.webp', w: 104, q: 75 },
+  { in: 'src/assets/logo-mark.webp', out: 'src/assets/logo-mark.webp', w: 400, q: 60 },
 ]
 
 for (const j of jobs) {
-  // Lê para memória antes, para poder sobrescrever o próprio arquivo
+  // Lê para a memória antes, para poder sobrescrever o próprio arquivo
   const input = readFileSync(j.in)
   const info = await sharp(input)
     .resize({ width: j.w, withoutEnlargement: true })

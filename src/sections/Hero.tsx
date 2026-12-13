@@ -15,6 +15,8 @@ export function Hero() {
       <div className="hidden lg:absolute lg:inset-y-0 lg:right-0 lg:-z-10 lg:flex lg:w-[64%] lg:items-center">
         <img
           src="/hero.webp"
+          srcSet="/hero-854.webp 854w, /hero.webp 1366w"
+          sizes="(min-width: 1024px) 64vw, 100vw"
           alt="Alfabyte Manutenção & Sistemas: notebook, mouse e circuitos digitais em ambiente de tecnologia"
           width={1366}
           height={768}
